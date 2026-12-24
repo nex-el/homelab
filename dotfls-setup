@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Created - to make symlinks for dotfile
+#Author: el <el@nex-el.org>
+#Date: December 04, 2026
+#License: MIT/BSD-3
+
+# Contributors
+#- nex-el <el@nex-el.org>
+DOTFILES_DIR=~/.dotfiles
+
+files=(.bashrc .vimrc)
+
+#files=(.bashrc .vimrc .gitconfig .tmux.conf)
+
+for f in "${files[@]}"; do
+    ln -sf "$DOTFILES_DIR/$f" "$HOME/$f"
+done

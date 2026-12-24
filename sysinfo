@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Description: Display system information
+
+echo "=== System Information ==="
+echo "Hostname: $(hostnamectl hostname)"
+echo "Date: $(date)"
+echo "Kernel: $(uname -r)"
+
+

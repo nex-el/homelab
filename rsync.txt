@@ -1,0 +1,21 @@
+rsync -aHv --dry-run --exclude='.cache/' "$HOME/" \
+  /run/media/el/bd163d2c-0360-4065-b57b-3396eeabeab3/bck-home/el/ \
+  2>&1 | tee ~/rsync-dry-run-log.txt
+
+# see if there are errors
+
+grep -iE 'error|failed|denied|vanished|not transferred' ~/rsync-dry-run-log.txt
+
+
+rsync from home/el to bck-home/el
+
+mkdir -p /run/media/el/bd163d2c-0360-4065-b57b-3396eeabeab3/bck-home/el
+rsync -aHv --exclude='.cache/' "$HOME/" \
+  /run/media/el/bd163d2c-0360-4065-b57b-3396eeabeab3/bck-home/el/
+
+rsync -aHv \
+  --exclude='.cache/' \
+  --exclude='.local/share/containers/' \
+  "$HOME/" \
+  /run/media/el/bd163d2c-0360-4065-b57b-3396eeabeab3/bck-home/el/
+
