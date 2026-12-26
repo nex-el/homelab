@@ -1,0 +1,57 @@
+CPU Type	x86-64-v3 (or host)	
+
+Machine/BIOS	q35 + OVMF (UEFI)	
+(RHEL 10 installer expects UEFI)
+EFI Disk	1 GiB
+
+SCSI Controller	virtio-scsi-single	Default;
+Disk Bus	SCSI (virtio)	virtio_scsi is in RHEL 10 initramfs
+
+Network	VirtIO	virtio_net
+RAM	≥ 2 GiB	RHEL 10 installer minimum
+Disk Size	≥ 10 GiB	Installer minimum
+
+Using OVMF (UEFI) with q35 chipset
+
+(after testing this will the baseline)
+using host because of old HW using: x86-64-v2-AES
+
+qm set <VMID> \
+  --cpu x86-64-v3 \
+  --machine q35 \
+  --bios ovmf \
+  --efidisk0 local-lvm:1 \
+  --scsihw virtio-scsi-single \
+  --net0 virtio,bridge=vmbr0 \
+  --memory 2048   
+  --scsi0 local-lvm:20,discard=on,iothread=1 \
+  --agent enabled=1   
+
+QEMU Guest Agent on RHEL 10 (Proxmox)
+
+Install inside the guest:
+
+dnf install -y qemu-guest-agent
+systemctl enable --now qemu-guest-agent
+
+Cold-restart the VM (stop + start) — a reboot from inside the guest won't create the VirtIO-serial channel. ⁠
+
+verify:
+qm agent <VMID> ping
+qm agent <VMID> network-get-interfaces   
+
+(check if using 
+RHEL 10-specific: RPC allow-list
+RHEL 10 (and Rocky/Alma 10) restricts guest-exec by default using an allow-list
+(FILTER_RPC_ARGS with --allow-rpcs=) in /etc/sysconfig/qemu-ga, unlike older RHEL versions that used a block-list. ⁠ 
+This means qm agent <VMID> exec may be denied unless explicitly permitted.
+
+To allow specific RPCs:
+
+# Check current restrictions
+cat /etc/sysconfig/qemu-ga
+
+If you need guest-exec (e.g. for Proxmox's qm exec), add it to the allow-list in that file and restart the service. 
+Be aware that package updates may overwrite the config and re-apply defaults. ⁠
+
+
