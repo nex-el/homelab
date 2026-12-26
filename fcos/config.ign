@@ -1,0 +1,17 @@
+{
+  "ignition": {
+    "version": "3.5.0"
+  },
+  "passwd": {
+    "users": [
+      {
+        "name": "el",
+        "groups": ["wheel"],
+        "sshAuthorizedKeys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILO+50nngwvuSDR5A4AwhFM47OdTpIhOQHJLhKaKALJo",
+          "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBL0EV7BKvhBGjNsQfRbAJlyrx73wd55qL31aexDws6irh1YiBZf5XYQdWYXmlKeglm36GtnXQeVf9A5CpxKCJ4hAbrjvBMyxtuAyGs92Fr3tLq10ag/BQNqF+AsUyHCq5Q=="
+        ]
+      }
+    ]
+  }
+}
