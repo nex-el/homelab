@@ -1,0 +1,3 @@
+[submodule "Kubernetes"]
+	path = Kubernetes
+	url = git@github.com:nex-el/Kubernetes.git
