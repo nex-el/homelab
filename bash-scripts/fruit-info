@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Create: Fruit info script. 
+# Author: el <el@nex-el.org>
+# Date: 27-12-2026
+# License: MIT/BSD-3
+
+# Contributors
+# - nex-el <el@nex-el.org>
+
+
+if [[ $# -ne 1 ]]; then
+    echo "Usage: $0 <fruit>" >&2
+    exit 1
+fi
+
+case "$1" in
+    apple)  echo "red" ;;
+    banana) echo "yellow" ;;
+    kiwi)   echo "green" ;;
+    grape)  echo "purple" ;;
+    orange) echo "orange" ;;
+    lemon)  echo "yellow" ;;
+    *)
+        echo "Unknown fruit: $1" >&2
+        exit 1
+        ;;
+esac   
