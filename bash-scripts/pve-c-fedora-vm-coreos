@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# Created make a script out of this
+# # Author: el <el@nex-el.org>
+# # Date: December 27, 2026
+# # License: MIT/BSD-3
+#
+# # Contributors
+# # - nex-el <el@nex-el.org>
+# 
+
+VM_ID=390
+NAME=fcos45-39
+QCOW=fedora-coreos-{stable-version}-proxmoxve.x86_64.qcow2
+IGN=config.ign
+STORAGE=local-lvm
+CPU=2
+MEMORY=2048
+DISK_SIZE=20G
+
+
+# Create the initial VM configuration
+qm create ${VM_ID} --name ${NAME} --cores ${CPU} --memory ${MEMORY} \
+    --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-pci
+
+# Import the FCOS image as the primary disk
+qm set ${VM_ID} --scsi0 "${STORAGE}:0,import-from=/var/coreos/images/${QCOW}"
+
+# Resize the disk to provide additional space
+qm resize ${VM_ID} scsi0 +${DISK_SIZE}
+
+# Add cloud-init drive for configuration delivery
+qm set ${VM_ID} --ide2 ${STORAGE}:cloudinit
+
+# Set boot order to use the imported disk
+qm set ${VM_ID} --boot order=scsi0
+
+# Configure serial console for better compatibility
+qm set ${VM_ID} --serial0 socket --vga serial0
+
+# Configure Ignition file delivery via cloud-init
+qm set ${VM_ID} --cicustom vendor=coreos:snippets/${IGN}
+
+# Disable automatic upgrades during provisioning
+qm set ${VM_ID} --ciupgrade 0
