@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Create: Dotfiles info script - bash course. 
+# Author: el <el@nex-el.org>
+# Date: 27-12-2026
+# License: MIT/BSD-3
+
+# Contributors
+# - nex-el <el@nex-el.org>
+
+dotfiles_dir="$HOME/dotfiles"
+file_count=$(find "$dotfiles_dir" -mindepth 1 -maxdepth 1 -not -name '.*' | wc -l)
+
+echo "User: $USER"
+echo "Home: $HOME"
+echo "Dotfiles directory: $dotfiles_dir"
+echo "Total files: $file_count"   
+
