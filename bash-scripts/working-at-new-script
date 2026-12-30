@@ -1,0 +1,18 @@
+# Create: examples to build or to include in scripts. 
+# Author: el <el@nex-el.org>
+# Date: 28-12-2026
+# License: MIT/BSD-3
+
+# Contributors
+# - nex-el <el@nex-el.org>
+
+
+for file in *; do
+  [ -f "$file" ] && printf '%s\n' "$file"
+done
+
+
+find . -maxdepth 1 -type f -printf '%f\n'
+
+
+

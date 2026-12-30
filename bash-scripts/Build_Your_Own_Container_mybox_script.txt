@@ -1,0 +1,46 @@
+BUILD YOUR OWN LINUX CONTAINER — mybox.sh
+
+This is the complete script shown in the video. Educational demo only: run it in a disposable Linux VM with cgroups v2 and the cpu, memory and pids controllers enabled, using a trusted Alpine root filesystem. It requires root privileges and is not a production container or a security boundary.
+
+Save the following as mybox.sh:
+
+#!/bin/bash
+set -e                            # stop if any command fails
+
+ROOTFS="${1:?Usage: sudo ./mybox.sh ROOTFS [COMMAND]}"
+shift                             # the rest is the command to run
+[ $# -gt 0 ] || set -- /bin/sh    # no command? use a simple shell
+NAME="mybox-$$"                   # unique name from our process ID
+CG="/sys/fs/cgroup/$NAME"         # our limits will live here
+
+# Safety checks
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Please run with sudo"; exit 1
+fi
+# Alpine's /bin/sh is a symlink, so accept a link as well
+if [ ! -e "$ROOTFS/bin/sh" ] && [ ! -L "$ROOTFS/bin/sh" ]; then
+  echo "No /bin/sh found in $ROOTFS"; exit 1
+fi
+
+# Limits with cgroups v2
+mkdir -p "$CG"
+echo 100M > "$CG/memory.max"            # at most 100 MB of memory
+echo "50000 100000" > "$CG/cpu.max"     # at most half of one CPU
+echo 20 > "$CG/pids.max"                # at most 20 processes
+echo $$ > "$CG/cgroup.procs"            # move this script inside
+
+cleanup() {
+  echo $$ > /sys/fs/cgroup/cgroup.procs  # step back out
+  rmdir "$CG"                            # remove the folder
+  echo "Container gone"
+}
+trap cleanup EXIT
+
+# Isolation
+echo "Starting container"
+unshare --pid --fork --mount --uts --ipc --net \
+  chroot "$ROOTFS" /bin/sh -c '
+    mount -t proc proc /proc
+    hostname mybox
+    exec "$@"
+  ' sh "$@"
