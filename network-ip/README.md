@@ -1,6 +1,8 @@
-# My Project
+My Project in homelab
+
+re-configure the homelab
 
-[# My Project]
+[My first github Project]
 
 This is my first Git repository.
 
@@ -17,3 +19,4 @@ git push
 
 git status
 
+## using lazygit now to understand and learn the process of git/github
